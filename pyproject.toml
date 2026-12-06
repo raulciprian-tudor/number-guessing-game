@@ -1,0 +1,16 @@
+[project]
+name = "number-guessing-game"
+version = "0.1.0"
+description = "CLI Number guessing game"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pylint.messages_control]
+disable = ["C0114", "C0115", "C0116"]
+
+[tool.ruff]
+line-length = 88
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
