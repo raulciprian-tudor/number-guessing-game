@@ -1,6 +1,6 @@
 import random
 
-import readchar
+from play_game import play
 
 
 def welcome_user():
@@ -39,65 +39,4 @@ def start_game(chances):
     chances_used = 0
     number_to_guess = random.randint(1, 100)
 
-    while True:
-        user_guess = int(input("Enter your guess: ").strip().lower())
-
-        if user_guess > number_to_guess:
-            attempts -= 1
-            chances_used += 1
-            print(f"Incorrect! The number is less than {user_guess}")
-            if attempts == 0:
-                print("You've used all your chances. You lost.")
-                print("Play again? (Y/N)")
-
-                while True:
-                    key = readchar.readkey().lower()
-                    if key == "y":
-                        # start a new game
-                        welcome_user()
-                        choice = input("Enter your choice: ").strip()
-                        select_difficulty(choice)
-                    elif key == "n":
-                        # exit the game
-                        print("Thanks for playing.")
-                        break
-                break
-        elif user_guess < number_to_guess:
-            attempts -= 1
-            chances_used += 1
-            print(f"Incorrect! The number is greater than {user_guess}")
-            if attempts == 0:
-                print("You've used all your chances. You lost.")
-
-                print("Play again? (Y/N)")
-
-                while True:
-                    key = readchar.readkey().lower()
-                    if key == "y":
-                        # start a new game
-                        welcome_user()
-                        choice = input("Enter your choice: ").strip()
-                        select_difficulty(choice)
-                    elif key == "n":
-                        # exit the game
-                        print("Thanks for playing.")
-                        break
-                break
-        else:
-            print(
-                f"Congratulations! You guessed the correct number in {chances_used} attempts"
-            )
-            print("Play again? (Y/N)")
-
-            while True:
-                key = readchar.readkey().lower()
-                if key == "y":
-                    # start a new game
-                    welcome_user()
-                    choice = input("Enter your choice: ").strip()
-                    select_difficulty(choice)
-                elif key == "n":
-                    # exit the game
-                    print("Thanks for playing.")
-                    break
-            break
+    play(attempts, chances_used, number_to_guess)
